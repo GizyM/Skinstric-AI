@@ -31,7 +31,7 @@ const Grid = () => {
         [sort]: { label: topKey, value: sortData[topKey] },
       }));
     }
-  }, [sort, sortData]);
+  }, [sort, sortData, selected]);
 
   const current = selected[sort];
 

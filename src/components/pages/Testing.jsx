@@ -61,33 +61,40 @@ const Testing = () => {
 
   useEffect(() => {
     if (user.name !== "" && user.location !== "") {
-      setLoading(true);
-      setTimeout(() => {
+      const sendUser = async () => {
+        setLoading(true);
+
+        try {
+          const response = await axios.post(
+            "https://us-central1-frontend-simplified.cloudfunctions.net/skinstricPhaseOne",
+            user
+          );
+
+          console.log("Full API Response:", response.data);
+
+          const msg = `"SUCCESS": "Added ${user.name} from ${user.location}"`;
+          console.log(msg);
+        } catch (error) {
+          console.error("Error sending user:", error);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const timer = setTimeout(() => {
         sendUser();
       }, 400);
+
+      return () => clearTimeout(timer);
     }
   }, [user]);
-
-  async function sendUser() {
-    try {
-      const response = await axios.post(
-        "https://us-central1-frontend-simplified.cloudfunctions.net/skinstricPhaseOne",
-        user
-      );
-      console.log("Full API Response:", response.data);
-    } catch (error) {
-      console.error("Error sending user:", error);
-    }
-    setLoading(false);
-    const msg = `"SUCCESS": "Added ${user.name} from ${user.location}"`;
-    console.log(msg);
-  }
 
   return (
     <section id="testing">
       <div className="start">
         <p>TO START ANALYSIS</p>
       </div>
+
       {step !== "done" ? (
         <div className="user__form">
           <p className="prompt">click to type</p>
@@ -126,6 +133,7 @@ const Testing = () => {
           <p>Proceed for the next step</p>
         </div>
       )}
+
       <Link to={"/"}>
         <button id="back__btn">
           <img src={iconLeft} alt="left icon" className="back__arrow" />
@@ -133,6 +141,7 @@ const Testing = () => {
           <p>BACK</p>
         </button>
       </Link>
+
       {step === "done" && !loading && (
         <Link to={"/result"}>
           <button id="proceed__btn">
@@ -142,6 +151,7 @@ const Testing = () => {
           </button>
         </Link>
       )}
+
       <div className="diamond__wrapper">
         <div className="diamond__large"></div>
         <div className="diamond__medium"></div>
