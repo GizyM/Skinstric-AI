@@ -5,6 +5,7 @@ import Result from "./components/pages/Result";
 import Select from "./components/pages/Select";
 import Summary from "./components/pages/Summary";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="/select" element={<Select/>} />
           <Route path="/summary" element={<Summary/>} />
         </Routes>
+        <Analytics />
     </Router>
   );
 }
